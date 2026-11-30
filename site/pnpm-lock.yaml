@@ -4,22 +4,19 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  serialize-javascript: 7.1.4
-
 importers:
 
   .:
     dependencies:
       '@mdx-js/loader':
         specifier: ^2.3.0
-        version: 2.3.0(webpack@5.81.0)
+        version: 2.3.0(webpack@5.81.0(postcss@8.4.49))
       '@mdx-js/react':
         specifier: ^2.3.0
         version: 2.3.0(react@18.3.1)
       '@next/mdx':
         specifier: ^12.3.4
-        version: 12.3.4(@mdx-js/loader@2.3.0(webpack@5.81.0))(@mdx-js/react@2.3.0(react@18.3.1))
+        version: 12.3.4(@mdx-js/loader@2.3.0(webpack@5.81.0(postcss@8.4.49)))(@mdx-js/react@2.3.0(react@18.3.1))
       '@svgr/webpack':
         specifier: ^6.5.1
         version: 6.5.1
@@ -2311,10 +2308,6 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  serialize-javascript@7.1.4:
-    resolution: {integrity: sha512-FqlEuoTq/zRmA4Lg6aOqyH3lCHbUtCB0bmHCeFniX2GBdDqMJM3FwdvEhlE5Pim1dlt2FfBdVPmUNNiGhhKqpw==}
-    engines: {node: '>=20.0.0'}
-
   sharp@0.35.6:
     resolution: {integrity: sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA==}
     engines: {node: '>=20.9.0'}
@@ -2423,18 +2416,45 @@ packages:
     resolution: {integrity: sha512-GNzQvQTOIP6RyTfE2Qxb8ZVlNmw0n88vp1szwWRimP02mnTsx3Wtn5qRdqY9w2XduFNUgvOwhNnQsjwCp+kqaQ==}
     engines: {node: '>=6'}
 
-  terser-webpack-plugin@5.3.11:
-    resolution: {integrity: sha512-RVCsMfuD0+cTt3EwX8hSl2Ks56EbFHWmhluwcqoPKtBnfjiT6olaq7PRIRfhyU8nnC2MrnDrBLfrD/RGE+cVXQ==}
+  terser-webpack-plugin@5.6.1:
+    resolution: {integrity: sha512-201R5j+sJpK8nFWwKVyNfZot8FaJbLZDq5evriVzbV1wDtSXDjRUDRfJzHpAaxFDMEhsZL1QkeqM61wgsS3KaQ==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
+      '@minify-html/node': '*'
       '@swc/core': '*'
+      '@swc/css': '*'
+      '@swc/html': '*'
+      clean-css: '*'
+      cssnano: '*'
+      csso: '*'
       esbuild: '*'
+      html-minifier-terser: '*'
+      lightningcss: '*'
+      postcss: '*'
       uglify-js: '*'
       webpack: ^5.1.0
     peerDependenciesMeta:
+      '@minify-html/node':
+        optional: true
       '@swc/core':
         optional: true
+      '@swc/css':
+        optional: true
+      '@swc/html':
+        optional: true
+      clean-css:
+        optional: true
+      cssnano:
+        optional: true
+      csso:
+        optional: true
       esbuild:
+        optional: true
+      html-minifier-terser:
+        optional: true
+      lightningcss:
+        optional: true
+      postcss:
         optional: true
       uglify-js:
         optional: true
@@ -3592,11 +3612,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
 
-  '@mdx-js/loader@2.3.0(webpack@5.81.0)':
+  '@mdx-js/loader@2.3.0(webpack@5.81.0(postcss@8.4.49))':
     dependencies:
       '@mdx-js/mdx': 2.1.2
       source-map: 0.7.4
-      webpack: 5.81.0
+      webpack: 5.81.0(postcss@8.4.49)
     transitivePeerDependencies:
       - supports-color
 
@@ -3630,9 +3650,9 @@ snapshots:
 
   '@next/env@15.5.29': {}
 
-  '@next/mdx@12.3.4(@mdx-js/loader@2.3.0(webpack@5.81.0))(@mdx-js/react@2.3.0(react@18.3.1))':
+  '@next/mdx@12.3.4(@mdx-js/loader@2.3.0(webpack@5.81.0(postcss@8.4.49)))(@mdx-js/react@2.3.0(react@18.3.1))':
     dependencies:
-      '@mdx-js/loader': 2.3.0(webpack@5.81.0)
+      '@mdx-js/loader': 2.3.0(webpack@5.81.0(postcss@8.4.49))
       '@mdx-js/react': 2.3.0(react@18.3.1)
 
   '@next/swc-darwin-arm64@15.5.29':
@@ -5177,8 +5197,6 @@ snapshots:
   semver@7.8.6:
     optional: true
 
-  serialize-javascript@7.1.4: {}
-
   sharp@0.35.6(@types/node@18.19.68):
     dependencies:
       '@img/colour': 1.1.0
@@ -5329,14 +5347,15 @@ snapshots:
 
   tapable@2.2.1: {}
 
-  terser-webpack-plugin@5.3.11(webpack@5.81.0):
+  terser-webpack-plugin@5.6.1(postcss@8.4.49)(webpack@5.81.0(postcss@8.4.49)):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.3.0
-      serialize-javascript: 7.1.4
       terser: 5.37.0
-      webpack: 5.81.0
+      webpack: 5.81.0(postcss@8.4.49)
+    optionalDependencies:
+      postcss: 8.4.49
 
   terser@5.37.0:
     dependencies:
@@ -5471,7 +5490,7 @@ snapshots:
 
   webpack-sources@3.2.3: {}
 
-  webpack@5.81.0:
+  webpack@5.81.0(postcss@8.4.49):
     dependencies:
       '@types/eslint-scope': 3.7.7
       '@types/estree': 1.0.6
@@ -5494,12 +5513,21 @@ snapshots:
       neo-async: 2.6.2
       schema-utils: 3.3.0
       tapable: 2.2.1
-      terser-webpack-plugin: 5.3.11(webpack@5.81.0)
+      terser-webpack-plugin: 5.6.1(postcss@8.4.49)(webpack@5.81.0(postcss@8.4.49))
       watchpack: 2.4.2
       webpack-sources: 3.2.3
     transitivePeerDependencies:
+      - '@minify-html/node'
       - '@swc/core'
+      - '@swc/css'
+      - '@swc/html'
+      - clean-css
+      - cssnano
+      - csso
       - esbuild
+      - html-minifier-terser
+      - lightningcss
+      - postcss
       - uglify-js
 
   which@2.0.2:
