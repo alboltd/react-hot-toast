@@ -34,7 +34,6 @@
   },
   "pnpm": {
     "overrides": {
-      "minimatch": "11.0.9",
       "next@15.5.29>postcss": "8.5.34",
       "postcss-selector-parser": "6.1.6",
       "webpack": "5.113.0"
