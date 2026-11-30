@@ -34,6 +34,7 @@
   },
   "pnpm": {
     "overrides": {
+      "minimatch": "11.0.9",
       "webpack": "5.113.0"
     }
   }
